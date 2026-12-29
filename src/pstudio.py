@@ -159,7 +159,7 @@ def seg(name, rig, bone, r0, r1, mat, ext=0.0):
 
 class Character:
     """Jointed porcelain figurine: rigid glazed pieces on the CC0 mannequin skeleton (mannequin mesh hidden)."""
-    def __init__(self, name, robe, cracks=False, skin=IVORY, hair='cap', beard=False, mustache=False, head_r=0.17, belly=0.0, height=1.0, x=0, y=0, rotz=0, shoes=BLACK, sash=None, hair_color=BLACK, robe_len=0.92):
+    def __init__(self, name, robe, cracks=False, skin=IVORY, hair='cap', beard=False, mustache=False, head_r=0.25, belly=0.0, height=1.0, x=0, y=0, rotz=0, shoes=BLACK, sash=None, hair_color=BLACK, robe_len=0.92):
         self.rig,self.mesh,self.acts=load_ual(); self.rig.name=name; self.name=name
         self.mesh.hide_render=True; self.mesh.hide_viewport=True
         self.rig.scale=(height,)*3; self.rig.location=(x,y,0); self.rig.rotation_euler=(0,0,rotz)
@@ -170,11 +170,11 @@ class Character:
         P=lambda bn,attr='head_local': W@getattr(B[bn],attr)
         bw=1+belly*4
         # torso pieces
-        tor=torso(name+'_torso',rig,0.165*bw,0.12,robe)
-        seg(name+'_neck',rig,'DEF-neck',0.05,0.05,skinm,ext=0.02)
+        tor=torso(name+'_torso',rig,0.21*bw,0.15,robe)
+        seg(name+'_neck',rig,'DEF-neck',0.07,0.07,skinm,ext=0.02)
         # long robe skirt: cone from waist to ground, parented to hips
         hip=P('DEF-hips'); top=hip.z+0.10*H; bot=0.10*H
-        bpy.ops.mesh.primitive_cone_add(vertices=48,radius1=0.25*bw*H,radius2=0.155*bw*H,depth=(top-bot),location=(hip.x,hip.y,(top+bot)/2))
+        bpy.ops.mesh.primitive_cone_add(vertices=48,radius1=0.29*bw*H,radius2=0.2*bw*H,depth=(top-bot),location=(hip.x,hip.y,(top+bot)/2))
         sk=bpy.context.object; sk.name=name+'_skirt'; sk.data.materials.append(robe)
         bev=sk.modifiers.new('b','BEVEL'); bev.width=0.02; bev.segments=3
         bpy.ops.object.shade_smooth(); m=sk.matrix_world.copy(); sk.parent=rig; sk.parent_type='BONE'; sk.parent_bone='DEF-hips'; bpy.context.view_layer.update(); sk.matrix_world=m
@@ -182,9 +182,9 @@ class Character:
         # arms: sleeves + hands
         for sd in ('L','R'):
             seg(name+'_shoulder'+sd,rig,'DEF-shoulder.'+sd,0.055,0.062,robe,ext=0.0)
-            seg(name+'_upper'+sd,rig,'DEF-upper_arm.'+sd,0.075,0.07,robe,ext=0.02)
-            seg(name+'_fore'+sd,rig,'DEF-forearm.'+sd,0.07,0.085,robe,ext=0.01)
-            seg(name+'_hand'+sd,rig,'DEF-hand.'+sd,0.05,0.045,skinm,ext=0.01)
+            seg(name+'_upper'+sd,rig,'DEF-upper_arm.'+sd,0.095,0.09,robe,ext=0.03)
+            seg(name+'_fore'+sd,rig,'DEF-forearm.'+sd,0.09,0.1,robe,ext=0.02)
+            seg(name+'_hand'+sd,rig,'DEF-hand.'+sd,0.065,0.06,skinm,ext=0.015)
             for f in ('f_index','f_middle','f_ring','f_pinky'):
                 seg(name+'_'+f+sd,rig,'DEF-'+f+'.01.'+sd,0.018,0.016,skinm,ext=0.035)
             seg(name+'_thumb'+sd,rig,'DEF-thumb.01.'+sd,0.02,0.017,skinm,ext=0.03)
@@ -192,7 +192,7 @@ class Character:
         # head
         hb=B['DEF-head']; hh=P('DEF-head'); ht=P('DEF-head','tail_local')
         up=(ht-hh).normalized(); f=(W.to_3x3()@Vector((0,-1,0))).normalized(); side=(W.to_3x3()@Vector((1,0,0))).normalized()
-        R=head_r*H; c=hh+up*R*0.95+f*R*0.05; self.R=R
+        R=head_r*H; c=hh+up*R*0.7+f*R*0.05; self.R=R
         add_part(name+'_head','sphere',c,(R,R*0.95,R*1.06),skinm,rig,'DEF-head')
         black=glaze(name+'_ink',BLACK,rough=0.05); white=glaze(name+'_w',(1,1,1),rough=0.05)
         def surf(dx,dz,depth=1.0):

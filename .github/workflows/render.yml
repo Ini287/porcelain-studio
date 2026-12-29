@@ -2,7 +2,7 @@ name: render
 on:
   workflow_dispatch:
     inputs:
-      script: {description: 'episode script in src/', default: 'ep_golden_cracks.py'}
+      script: {description: 'episode script in src/', default: 'ep3_golden_cracks.py'}
       mode: {description: 'preview | final | hd', default: 'final'}
       last_frame: {description: 'last frame (24fps timeline)', default: '1052'}
 jobs:
@@ -22,6 +22,20 @@ jobs:
         run: |
           wget -q https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz
           tar -xf blender-4.3.2-linux-x64.tar.xz && mv blender-4.3.2-linux-x64 blender
+      - name: cache mpfb
+        id: cm
+        uses: actions/cache@v4
+        with: {path: mpfbdl, key: mpfb-2.0.18-sysassets}
+      - name: get mpfb
+        if: steps.cm.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p mpfbdl && cd mpfbdl
+          wget -q -O mpfb.zip "https://extensions.blender.org/download/sha256:c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad/add-on-mpfb-v2.0.18.zip?repository=%2Fapi%2Fv1%2Fextensions%2F&blender_version_min=4.2.0"
+          wget -q -O sys.zip https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
+      - name: install mpfb
+        run: |
+          ./blender/blender --command extension install-file -r user_default -e mpfbdl/mpfb.zip | tail -2
+          D=~/.config/blender/4.3/extensions/.user/user_default/mpfb/data; mkdir -p $D && unzip -qo mpfbdl/sys.zip -d $D && ls $D
       - name: libs
         run: sudo apt-get -qq update && sudo apt-get -qq install -y libxi6 libxkbcommon0 libsm6 libgl1 libxrender1 libxxf86vm1 libxfixes3 libegl1 > /dev/null
       - name: render chunk
