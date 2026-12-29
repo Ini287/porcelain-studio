@@ -1,0 +1,51 @@
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      script: {description: 'episode script in src/', default: 'ep_golden_cracks.py'}
+      mode: {description: 'preview | final | hd', default: 'final'}
+      last_frame: {description: 'last frame (24fps timeline)', default: '1052'}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: {chunk: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}
+    steps:
+      - uses: actions/checkout@v4
+      - name: cache blender
+        id: cb
+        uses: actions/cache@v4
+        with: {path: blender, key: blender-4.3.2-x64}
+      - name: get blender
+        if: steps.cb.outputs.cache-hit != 'true'
+        run: |
+          wget -q https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz
+          tar -xf blender-4.3.2-linux-x64.tar.xz && mv blender-4.3.2-linux-x64 blender
+      - name: libs
+        run: sudo apt-get -qq update && sudo apt-get -qq install -y libxi6 libxkbcommon0 libsm6 libgl1 libxrender1 libxxf86vm1 libxfixes3 libegl1 > /dev/null
+      - name: render chunk
+        run: |
+          N=20; K=${{ matrix.chunk }}; D=$(( ${{ github.event.inputs.last_frame }} / 2 + 1 ))
+          S=$(( 2 * (K * D / N) )); E=$(( 2 * ((K + 1) * D / N - 1) ))
+          echo "chunk $K frames $S-$E"; T0=$(date +%s)
+          ./blender/blender -b --python src/${{ github.event.inputs.script }} -- ${{ github.event.inputs.mode }} frames $S $E 2>&1 | grep -E "Saved|Error|Traceback" | tail -5
+          echo "RENDER_SECONDS $(( $(date +%s) - T0 )) FRAMES $(ls frames | wc -l)"
+      - uses: actions/upload-artifact@v4
+        with: {name: 'frames-${{ matrix.chunk }}', path: frames/, retention-days: 3}
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'frames-*', path: frames, merge-multiple: true}
+      - name: video
+        run: |
+          sudo apt-get -qq install -y ffmpeg fonts-dejavu > /dev/null
+          ls frames | wc -l
+          ffmpeg -y -loglevel error -framerate 12 -pattern_type glob -i 'frames/f_*.jpg' -i episode/audio.wav \
+            -vf "hqdn3d=2:1.5:3:2,scale=1080:1920:flags=lanczos,fps=24,ass=episode/subs_v.ass" \
+            -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart episode_vertical.mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: video, path: episode_vertical.mp4, retention-days: 7}

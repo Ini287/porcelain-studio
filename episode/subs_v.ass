@@ -1,0 +1,38 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,DejaVu Serif,74,&H00FFFFFF,&H000000FF,&H009A3A1E,&H78000000,1,0,0,0,100,100,1,0,1,9.6,4.4,2,60,60,640,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.75,0:00:01.99,Cap,,0,0,0,,{\fad(60,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}In a village made
+Dialogue: 0,0:00:01.99,0:00:04.02,Cap,,0,0,0,,{\fad(60,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}of {\c&H4FB8E8&}porcelain,{\c&HFFFFFF&} two neighbours
+Dialogue: 0,0:00:04.02,0:00:05.40,Cap,,0,0,0,,{\fad(60,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}lived side by side.
+Dialogue: 0,0:00:06.05,0:00:08.71,Cap,,0,0,0,,{\fad(60,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}Bayo kept himself {\c&H4FB8E8&}perfect.{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.66,0:00:10.65,Cap,,0,0,0,,{\fad(60,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}Not one scratch.
+Dialogue: 0,0:00:10.65,0:00:12.45,Cap,,0,0,0,,{\fad(60,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}Not one chip.
+Dialogue: 0,0:00:13.15,0:00:14.43,Cap,,0,0,0,,{\fad(60,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}Tunde worked hard
+Dialogue: 0,0:00:14.43,0:00:15.70,Cap,,0,0,0,,{\fad(60,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}every single day,
+Dialogue: 0,0:00:15.70,0:00:16.68,Cap,,0,0,0,,{\fad(60,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}and his glaze
+Dialogue: 0,0:00:16.68,0:00:18.32,Cap,,0,0,0,,{\fad(60,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}was covered in {\c&H4FB8E8&}cracks.{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.98,0:00:21.00,Cap,,0,0,0,,{\fad(60,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}Bayo laughed at him.
+Dialogue: 0,0:00:20.95,0:00:22.03,Cap,,0,0,0,,{\fad(60,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}Who would ever
+Dialogue: 0,0:00:22.03,0:00:23.71,Cap,,0,0,0,,{\fad(60,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}want something {\c&H4FB8E8&}broken?{\c&HFFFFFF&}
+Dialogue: 0,0:00:24.43,0:00:25.30,Cap,,0,0,0,,{\fad(60,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}One day, the
+Dialogue: 0,0:00:25.30,0:00:26.38,Cap,,0,0,0,,{\fad(60,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}old {\c&H4FB8E8&}master{\c&HFFFFFF&} came
+Dialogue: 0,0:00:26.38,0:00:27.32,Cap,,0,0,0,,{\fad(60,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}to choose one
+Dialogue: 0,0:00:27.32,0:00:28.91,Cap,,0,0,0,,{\fad(60,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}figure for the palace.
+Dialogue: 0,0:00:29.56,0:00:31.01,Cap,,0,0,0,,{\fad(60,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}He walked straight
+Dialogue: 0,0:00:31.01,0:00:32.70,Cap,,0,0,0,,{\fad(60,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}past the {\c&H4FB8E8&}perfect{\c&HFFFFFF&} one.
+Dialogue: 0,0:00:33.35,0:00:34.40,Cap,,0,0,0,,{\fad(60,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}And he filled
+Dialogue: 0,0:00:34.40,0:00:35.52,Cap,,0,0,0,,{\fad(60,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}every crack in
+Dialogue: 0,0:00:35.52,0:00:36.81,Cap,,0,0,0,,{\fad(60,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}Tunde with {\c&H4FB8E8&}gold.{\c&HFFFFFF&}
+Dialogue: 0,0:00:37.46,0:00:38.75,Cap,,0,0,0,,{\fad(60,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}Your cracks show
+Dialogue: 0,0:00:38.75,0:00:39.97,Cap,,0,0,0,,{\fad(60,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}that you {\c&H4FB8E8&}lived.{\c&HFFFFFF&}
+Dialogue: 0,0:00:39.92,0:00:41.62,Cap,,0,0,0,,{\fad(60,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}Perfect things only
+Dialogue: 0,0:00:41.62,0:00:42.95,Cap,,0,0,0,,{\fad(60,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}sit on shelves.
