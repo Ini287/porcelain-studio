@@ -1,30 +1,33 @@
-# Porcelain Studio — RUNBOOK (for any person or AI)
+# Porcelain Studio — RUNBOOK (any person or AI can follow this)
 
-A free, open-source pipeline that makes 3D animated films of glazed-porcelain figurines.
-Everything here is free: Blender 4.3 (GPL), CC0 animations (Quaternius Universal Animation Library), FFmpeg, edge-tts.
+Free, open-source pipeline for 3D animated fables starring glazed-porcelain people.
+No AI video. Every frame is rendered from code in Blender.
 
-## What's in the kit
-- `src/pstudio.py` — the toolkit: porcelain glaze materials (plain, patterned, image-textured, crackle-to-gold kintsugi),
-  jointed porcelain figurine builder (`Character`), village set builder (`village()`), props, choreography helpers
-  (`place`, `move`, `cuts`, `laugh`, `blinks`, `glow`, NLA `strips`).
-- `src/ep_golden_cracks.py` — a full episode written as a script: staging, performances, 23 camera cuts.
-- `assets/ual/` — CC0 mannequin skeleton + 46 motions (Idle, Idle_Talking, Walk, Walk_Formal, Interact, Sitting, Dance, Hit_*, Pistol_Aim (used as pointing), Spell (raised hand) ...).
-- `assets/tex/` — porcelain textures (blue-white floral, azulejo tiles, cobbles).
-- `assemble.sh` — frames + narration + captions → finished MP4.
-- `colab/` — notebook + kit.zip to render on a free cloud GPU (Colab T4; Kaggle works the same way).
+## Stack (all free)
+- Blender 4.3 (GPL), Cycles + OpenImageDenoise
+- MPFB 2.0.18 (MakeHuman for Blender, GPL) + "MakeHuman system assets" pack (CC0): rigged human characters
+- Quaternius Universal Animation Library (CC0): 46 mocap-style motions, retargeted onto each character (`src/retarget.py`)
+- FFmpeg + libass for assembly and captions; edge-tts (or any TTS) for narration
+- GitHub Actions on a public repo as a free parallel render farm (`.github/workflows/render.yml`)
 
-## Run it
-1. Install Blender 4.3 (blender.org, free). No GPU needed (CPU works, slower).
-2. `blender -b --python src/ep_golden_cracks.py -- preview /path/frames` (432x768, fast)
-   - `final` = 720x1280; `gpu` = 1080x1920 with GPU + denoise; `still` = key frames only; optional `start end` frame range.
-3. `./assemble.sh /path/frames out.mp4` (needs ffmpeg; narration audio + ASS captions come from the episode's audio folder).
+## Files
+- `src/pstudio.py` — glazes (plain, patterned, image-textured, crackle that turns to gold kintsugi), set pieces, choreography helpers (`place`, `move`, `fr`, `glow`).
+- `src/pstudio2.py` — `Person` (MPFB human glazed as porcelain, big head, enlarged eyes, painted iris, retargeted motions, jaw for talking and laughing), `village3()` (porcelain cobbles + painted 360° village backdrop + props), `shots()` (auto-aimed cameras: WS, MS, CU, LOW, OTS, with push-ins and depth of field).
+- `src/retarget.py` — moves CC0 clips onto any MPFB rig (direction matching + twist).
+- `src/ep3_golden_cracks.py` — a full 43.8 s episode as a script: cast, staging, performances, 23 shots.
+- `assets/` — CC0 motion library, porcelain textures, painted backdrop.
+- `episode/` — narration (TTS) and captions for the episode.
 
-## Make a new episode
-Copy `ep_golden_cracks.py`. Change: characters (robe material, hair, beard, belly, height), `place/move` staging per shot,
-`strips` (which motion when), mouth/blink keys, and the `plan` list of camera cuts (t0, t1, camera start, camera end, look-at, lens).
-House style: a new camera angle every ~1.3–2 s, animate on twos (render every 2nd frame, play at 12 drawings/s), 2–4-word captions
-(white bold serif, cobalt outline, key word gold), British narrator (edge-tts en-GB-RyanNeural, rate -4%).
+## Run locally
+1. Install Blender 4.3. Install MPFB: `blender --command extension install-file -r user_default -e mpfb.zip`.
+2. Unzip the system assets pack into `~/.config/blender/4.3/extensions/.user/user_default/mpfb/data`.
+3. Key stills first (the quality gate): `STILLS=1,8.4,20,34 blender -b --python src/ep3_golden_cracks.py -- still out/`
+4. Full render: `blender -b --python src/ep3_golden_cracks.py -- final frames/` (720x1280, 24 samples, denoise; renders every 2nd frame = animation on twos).
+5. Assemble: frames at 12 fps → fps 24, lanczos upscale to 1080x1920, burn `episode/subs_v.ass`, mux `episode/audio.wav`.
 
-## Speed (measured 2026-12-29)
-- Hark server, 2 CPU cores, 432x768, 10 samples: ~8.9 s per drawing → ~1.8 h render per finished minute.
-- Free cloud GPU (T4) expected 5–10x faster (not yet measured: Colab GPU quota was used up that day).
+## Render on GitHub (free)
+Actions tab → render → Run workflow (script `ep3_golden_cracks.py`, mode `final`). 20 chunk jobs render in parallel (about 6 at a time), then `assemble` uploads the finished MP4 as the `video` artifact.
+
+## New episode
+Copy `ep3_golden_cracks.py`. Change the cast (`Person(...)`: outfit glaze, phenotype, hair, height), staging (`place`/`move`), performances (`strips`: which clip, when), jaw/laugh keys, the `plan` of shots, and the narration and captions.
+House style: a new angle every 1.3 to 2 s, animation on twos, 2 to 4-word captions (white bold serif, cobalt outline, gold key word), narration only, no music.
